@@ -1,6 +1,3 @@
-// Bài thi CSE122: viết JavaScript tại đây.
-// Bài thi CSE122: viết JavaScript tại đây.
-// Dữ liệu sản phẩm
 const products = [
     {
         id: 1,
