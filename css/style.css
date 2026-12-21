@@ -1,17 +1,133 @@
+body {
+  background: #f7f9fc;
+  color: #142544;
+}
+
+.site-header {
+  background: white;
+  border-bottom: 1px solid #ddd;
+}
+
+.site-logo {
+  height: 36px;
+}
+
+.nav-link-custom {
+  color: #142544;
+  text-decoration: none;
+}
+
+.nav-link-custom:hover {
+  color: #075fc5;
+  font-weight: bold;
+}
+
+.cart-btn {
+  color: #142544;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.cart-btn:hover {
+  color: #075fc5;
+}
+
+.cart-badge {
+  background: #075fc5;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 20px;
+  display: inline-block;
+  text-align: center;
+  font-size: 14px;
+}
+
 .hero {
-    background: #092345 url("../assets/images/banner.jpg") center/cover no-repeat;
+  background: linear-gradient(120deg, #102759, #0878f9);
+  color: white;
+  border-radius: 16px;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  border-radius: 0;
 }
-.btn-primary {
-    background: #0757d8;
-    border-color: #0757d8;
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.22;
 }
-.btn-primary:hover {
-    background: #0542a6;
+
+.hero-overlay {
+  position: relative;
+  z-index: 1;
 }
+
+.title-underline {
+  width: 60px;
+  height: 4px;
+  background: #0878f9;
+}
+
+.product-card {
+  height: 100%;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.product-card img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+  margin: 0 auto;
+  background: #f1f6fc;
+  padding: 8px;
+}
+
+.product-body {
+  padding: 16px;
+}
+
+.panel-card {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 16px;
+}
+
 .price {
-    color: #0757d8;
-    font-weight: bold;
+  color: #075fc5;
+  font-weight: bold;
 }
-footer {
-    background: #092345;
+
+.btn-primary-custom {
+  background: #075fc5;
+  border-color: #075fc5;
+  color: white;
+}
+
+.btn-primary-custom:hover {
+  background: #102759;
+  border-color: #102759;
+  color: white;
+}
+
+.site-footer {
+  background: #102759;
+  color: white;
+}
+
+.footer-links a {
+  color: #dbeafe;
+  text-decoration: none;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
