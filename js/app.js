@@ -74,24 +74,42 @@ document.querySelector("#clear-cart-btn").addEventListener("click", () => {
   updateCart();
 });
 
+function showMessage(text, type) {
+  formMessage.textContent = text;
+  formMessage.className = `mt-2 small fw-semibold text-${type}`;
+}
+
 checkoutForm.addEventListener("submit", (event) => {
   event.preventDefault();
+
   const name = document.querySelector("#customer-name").value.trim();
+  const emailInput = document.querySelector("#customer-email");
+  const email = emailInput.value.trim();
   const phone = document.querySelector("#customer-phone").value.trim();
+  const validPhone = /^\d{10}$/.test(phone);
 
-  if (!name || !checkoutForm.checkValidity() || !/^\d{10}$/.test(phone)) {
-    formMessage.textContent = "Vui lòng kiểm tra lại thông tin.";
-    formMessage.className = "mt-2 small fw-semibold text-danger";
-  } else if (cart.length === 0) {
-    formMessage.textContent = "Vui lòng chọn ít nhất 1 sản phẩm trước khi đặt.";
-    formMessage.className = "mt-2 small fw-semibold text-danger";
-  } else {
-    formMessage.textContent = "Đặt hàng thành công. Cảm ơn bạn!";
-    formMessage.className = "mt-2 small fw-semibold text-success";
-    cart = [];
-    updateCart();
-    checkoutForm.reset();
+  if (!name) {
+    showMessage("Hãy nhập họ và tên.", "danger");
+    return;
   }
-});
 
-updateCart();
+  if (!email || !emailInput.checkValidity()) {
+    showMessage("Hãy kiểm tra lại email.", "danger");
+    return;
+  }
+
+  if (!validPhone) {
+    showMessage("Hãy kiểm tra lại số điện thoại.", "danger");
+    return;
+  }
+
+  if (cart.length === 0) {
+    showMessage("Chọn ít nhất 1 sản phẩm trước khi đặt.", "danger");
+    return;
+  }
+
+  showMessage("Đã đặt hàng thành công.", "success");
+  cart = [];
+  updateCart();
+  checkoutForm.reset();
+});
